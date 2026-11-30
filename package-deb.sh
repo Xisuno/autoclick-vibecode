@@ -1,7 +1,7 @@
 #!/bin/bash
 # Wrap AutoClicker.dylib into a .deb for jailbroken devices (MobileSubstrate-style injection).
 # Usage: bash package-deb.sh [rootful|rootless]     (default: rootless)
-# Env:   BUNDLE_IDS="com.a.b com.c.d"  overrides bundles.txt
+# Env:   BUNDLE_IDS="com.a.b com.c.d"  restricts injection (overrides bundles.txt); default is all UIKit apps
 #        PKG_VERSION (default 1.0.0), PKG_ID (default com.autoclick.vibecode)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -25,7 +25,8 @@ else
   IDS=$(grep -v '^[[:space:]]*#' bundles.txt 2>/dev/null || true)
 fi
 IDS=$(echo "$IDS" | sed '/^[[:space:]]*$/d')
-[ -n "$IDS" ] || { echo "error: no bundle ids. Fill bundles.txt or set BUNDLE_IDS." >&2; exit 1; }
+# Default: every UIKit app (any game). AutoClicker.m skips com.apple.* processes itself.
+[ -n "$IDS" ] || IDS="com.apple.UIKit"
 
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT

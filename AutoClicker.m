@@ -737,6 +737,9 @@ static void ShowOverlay(void) {
 }
 
 __attribute__((constructor)) static void ACInit(void) {
+    // Injected into every UIKit app by the .deb filter: stay out of SpringBoard and other Apple apps.
+    NSString *bid = [NSBundle mainBundle].bundleIdentifier;
+    if (!bid || [bid hasPrefix:@"com.apple."]) return;
     void *h = dlopen("/System/Library/PrivateFrameworks/IOKit.framework/IOKit", RTLD_NOW);
     if (!h) h = dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", RTLD_NOW);
     pCreateDigitizer = (CreateDigitizer_t)dlsym(h ?: RTLD_DEFAULT, "IOHIDEventCreateDigitizerEvent");

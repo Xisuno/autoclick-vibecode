@@ -1,0 +1,2 @@
+# Optional. Leave empty to inject into every UIKit app (any game).
+# To restrict the tweak, list bundle identifiers here, one per line (# lines are ignored).
